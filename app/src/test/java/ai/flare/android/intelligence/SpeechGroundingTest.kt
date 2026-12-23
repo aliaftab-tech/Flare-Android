@@ -40,7 +40,8 @@ class SpeechGroundingTest {
 
     @Test
     fun midUtteranceSelfCorrectionKeepsCorrectedClause() {
-        val corrected = SpeechGrounding.resolveSelfCorrection("open Chrome nahi nahi Firefox kholo")
+        val (corrected, changed) = SpeechGrounding.resolveSelfCorrection("open Chrome nahi nahi Firefox kholo")
+        assertTrue(changed)
         assertTrue(corrected.contains("Firefox", ignoreCase = true))
         assertFalse(corrected.contains("Chrome", ignoreCase = true))
     }
@@ -50,7 +51,8 @@ class SpeechGroundingTest {
         val contacts = listOf("Ahsan Khan", "Hassan Khan")
         val res = SpeechGrounding.groundTranscript(
             transcript = "email bhejo hasan khan ko",
-            visibleEntities = contacts
+            visibleEntities = contacts,
+            mode = SpeechGrounding.Mode.RECIPIENT
         )
         assertTrue(res.needsClarification)
         assertTrue(res.clarificationQuestion.contains("Ahsan Khan"))

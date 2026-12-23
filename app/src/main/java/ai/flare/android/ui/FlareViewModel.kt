@@ -5,6 +5,7 @@ import ai.flare.android.capabilities.ScreenCaptureSession
 import ai.flare.android.intelligence.ActionOutcome
 import ai.flare.android.intelligence.ConversationContext
 import ai.flare.android.intelligence.FlareAgent
+import ai.flare.android.intelligence.PreferredLanguage
 import ai.flare.android.providers.GeminiProvider
 import ai.flare.android.providers.LlmProvider
 import ai.flare.android.providers.OpenAiCompatibleProvider
@@ -83,7 +84,7 @@ class FlareViewModel(application: Application) : AndroidViewModel(application) {
     private val agent = FlareAgent(
         providerFactory = { buildProvider() },
         capabilities = capabilityExecutor,
-        context = ConversationContext(preferredLanguage = _uiState.value.preferredLanguage),
+        context = ConversationContext(),
         onSessionEnd = { teardownVoiceResources() }
     )
 
@@ -112,8 +113,17 @@ class FlareViewModel(application: Application) : AndroidViewModel(application) {
         )
         val key = keyStore.getApiKey(vendor)
         return when (vendor) {
-            ProviderVendor.GEMINI -> GeminiProvider(settings, key)
-            else -> OpenAiCompatibleProvider(settings, key)
+            ProviderVendor.GEMINI -> GeminiProvider(
+                apiKey = key,
+                model = settings.model,
+                baseUrl = settings.effectiveBaseUrl()
+            )
+            else -> OpenAiCompatibleProvider(
+                vendor = vendor,
+                apiKey = key,
+                model = settings.model,
+                baseUrl = settings.effectiveBaseUrl()
+            )
         }
     }
 
@@ -320,7 +330,11 @@ class FlareViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun setPreferredLanguage(lang: String) {
-        agent.context.preferredLanguage = lang
+        agent.context.preferredLanguage = if (lang == "english") {
+            PreferredLanguage.ENGLISH
+        } else {
+            PreferredLanguage.ROMAN_URDU
+        }
         _uiState.update { it.copy(preferredLanguage = lang) }
     }
 

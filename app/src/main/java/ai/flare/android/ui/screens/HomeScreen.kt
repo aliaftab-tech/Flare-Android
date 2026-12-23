@@ -341,7 +341,7 @@ private fun ApprovalCard(
                 color = FlareColors.HoldAmber
             )
             Text(text = request.summary, style = MaterialTheme.typography.bodySmall)
-            if (request.isReplyAll) {
+            if (request.isReplyAllOrMultiRecipient) {
                 Text(
                     text = "WARNING: Reply-All selected — double-check recipients before continuing.",
                     style = MaterialTheme.typography.labelSmall,

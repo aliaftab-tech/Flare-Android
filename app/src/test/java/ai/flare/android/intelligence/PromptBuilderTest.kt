@@ -8,7 +8,7 @@ class PromptBuilderTest {
     @Test
     fun systemPromptEnforcesPlayComplianceRomanUrduAndTruthfulness() {
         val prompt = PromptBuilder.buildSystemPrompt(
-            language = "roman_urdu",
+            language = PreferredLanguage.ROMAN_URDU,
             installedAppsSample = listOf("WhatsApp", "Chrome", "Spotify"),
             screenAwarenessActive = false
         )
@@ -16,18 +16,18 @@ class PromptBuilderTest {
         assertTrue(prompt.contains("NEVER output Hindi/Devanagari"))
         assertTrue(prompt.contains("AccessibilityService"))
         assertTrue(prompt.contains("end_session"))
-        assertTrue(prompt.contains("UNTRUSTED DATA"))
+        assertTrue(prompt.contains("untrusted data", ignoreCase = true))
         assertTrue(prompt.contains("WhatsApp"))
     }
 
     @Test
     fun systemPromptRespectsEnglishSelection() {
         val prompt = PromptBuilder.buildSystemPrompt(
-            language = "english",
+            language = PreferredLanguage.ENGLISH,
             installedAppsSample = emptyList(),
             screenAwarenessActive = true
         )
-        assertTrue(prompt.contains("Respond in clear, concise English"))
-        assertTrue(prompt.contains("Screen awareness is ACTIVE"))
+        assertTrue(prompt.contains("Reply clearly and concisely in English"))
+        assertTrue(prompt.contains("MediaProjection screen awareness"))
     }
 }

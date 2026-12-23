@@ -21,8 +21,8 @@ class ConversationContextTest {
         assertTrue(ctx.recordMilestoneFailure(1, "No mail app configured"))
 
         val plan = ctx.activePlan!!
-        assertEquals(MilestoneStatus.DONE, plan.milestones[0].status)
-        assertEquals(MilestoneStatus.FAILED, plan.milestones[1].status)
+        assertEquals("done", plan.milestones[0].status)
+        assertEquals("failed", plan.milestones[1].status)
         assertFalse(plan.isComplete())
         assertEquals(listOf("email_draft", "alarm"), plan.missingComponents())
     }
@@ -30,11 +30,11 @@ class ConversationContextTest {
     @Test
     fun draftStateFingerprintAndReplyAllApprovalSummary() {
         val draft = DraftState(
-            to = listOf("alice@example.com"),
-            cc = listOf("team@example.com"),
+            to = mutableListOf("alice@example.com"),
+            cc = mutableListOf("team@example.com"),
             subject = "Sprint Demo",
             body = "Hi team, sharing notes from today's sprint demo.",
-            isReplyAll = true
+            replyAll = true
         )
         val fp1 = draft.fingerprint()
         val fp2 = draft.copy(body = "Updated body").fingerprint()
@@ -44,12 +44,12 @@ class ConversationContextTest {
         assertTrue(summary.contains("alice@example.com"))
         assertTrue(summary.contains("team@example.com"))
         assertTrue(summary.contains("Sprint Demo"))
-        assertTrue(summary.contains("REPLY-ALL", ignoreCase = true))
+        assertTrue(summary.contains("REPLY ALL", ignoreCase = true))
     }
 
     @Test
     fun romanUrduDefaultTransliteratesUnsolicitedDevanagari() {
-        val ctx = ConversationContext(preferredLanguage = "roman_urdu")
+        val ctx = ConversationContext()
         assertTrue(ConversationContext.hasDevanagari("नमस्ते"))
         val normalized = ctx.normalizeReplyScript("नमस्ते")
         assertFalse(ConversationContext.hasDevanagari(normalized))

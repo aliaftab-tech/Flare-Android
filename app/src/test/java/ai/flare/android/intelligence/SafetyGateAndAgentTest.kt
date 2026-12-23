@@ -15,6 +15,7 @@ import org.junit.Test
 private class FakeLlmProvider(
     private val responder: (List<ChatMessage>) -> LlmResponse
 ) : LlmProvider {
+    override val name: String = "fake"
     override suspend fun complete(
         systemPrompt: String,
         messages: List<ChatMessage>,
