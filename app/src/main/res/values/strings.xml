@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Flare</string>
+    <string name="voice_channel_name">Active Voice Session</string>
+    <string name="voice_channel_desc">Visible indicator while Flare is actively listening to your microphone.</string>
+    <string name="voice_notif_title">Flare is listening</string>
+    <string name="voice_notif_body">Tap Stop Session or say "end session" to release the microphone.</string>
+    <string name="voice_notif_stop">Stop Session</string>
+</resources>
